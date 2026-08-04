@@ -8,20 +8,14 @@ interface HeroProps {
 }
 
 export default function Hero({ onOpenQuoteModal }: HeroProps) {
-  const [projectsCount, setProjectsCount] = useState(0);
   const [satisfactionCount, setSatisfactionCount] = useState(0);
 
   useEffect(() => {
-    const timer1 = setInterval(() => {
-      setProjectsCount((prev) => (prev < 150 ? prev + 5 : 150));
-    }, 40);
-
     const timer2 = setInterval(() => {
       setSatisfactionCount((prev) => (prev < 99 ? prev + 3 : 99));
     }, 50);
 
     return () => {
-      clearInterval(timer1);
       clearInterval(timer2);
     };
   }, []);
@@ -33,7 +27,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
         minHeight: "85vh",
         display: "flex",
         alignItems: "center",
-        padding: "6rem 0 5rem 0",
+        padding: "5rem 0 4rem 0",
         overflow: "hidden",
         backgroundImage: 'url("/hero-bg.png")',
         backgroundSize: "cover",
@@ -81,11 +75,11 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             {/* Primary SEO H1 */}
             <h1
               style={{
-                fontSize: "clamp(2.4rem, 5vw, 4.2rem)",
+                fontSize: "clamp(2.2rem, 5vw, 4.2rem)",
                 fontWeight: 800,
                 lineHeight: 1.15,
                 letterSpacing: "-0.02em",
-                marginBottom: "1.5rem",
+                marginBottom: "1.2rem",
                 color: "#ffffff",
                 textShadow: "0 4px 20px rgba(0,0,0,0.5)",
               }}
@@ -98,12 +92,12 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             {/* Subtitle / Value Proposition */}
             <p
               style={{
-                fontSize: "clamp(1.05rem, 2vw, 1.25rem)",
+                fontSize: "clamp(1rem, 2vw, 1.2rem)",
                 color: "#cbd5e1",
                 lineHeight: 1.6,
-                marginBottom: "2.5rem",
+                marginBottom: "2.2rem",
                 maxWidth: "740px",
-                margin: "0 auto 2.5rem auto",
+                margin: "0 auto 2.2rem auto",
               }}
             >
               GravexyaCore builds sub-second Next.js web platforms, cross-platform mobile apps, and autonomous AI agents designed to scale your business operations and maximize ROI.
@@ -115,15 +109,16 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: "1.2rem",
+                gap: "1rem",
                 flexWrap: "wrap",
-                marginBottom: "3.5rem",
+                marginBottom: "3rem",
               }}
+              className="hero-cta-buttons"
             >
               <button
                 onClick={onOpenQuoteModal}
                 className="btn-primary"
-                style={{ padding: "0.95rem 2.2rem", fontSize: "1.05rem" }}
+                style={{ padding: "0.9rem 2rem", fontSize: "1rem" }}
               >
                 <span>Calculate Instant Estimate</span>
                 <svg
@@ -143,8 +138,8 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 href="#services"
                 className="btn-secondary"
                 style={{
-                  padding: "0.95rem 2.2rem",
-                  fontSize: "1.05rem",
+                  padding: "0.9rem 2rem",
+                  fontSize: "1rem",
                   background: "rgba(255, 255, 255, 0.95)",
                   color: "#0f172a",
                 }}
@@ -159,11 +154,11 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: "3rem",
-                background: "rgba(15, 23, 42, 0.75)",
+                gap: "2.5rem",
+                background: "rgba(15, 23, 42, 0.8)",
                 backdropFilter: "blur(12px)",
                 border: "1px solid rgba(255, 255, 255, 0.15)",
-                padding: "1.2rem 2.5rem",
+                padding: "1.1rem 2.2rem",
                 borderRadius: "var(--radius-lg)",
                 boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
               }}
@@ -171,6 +166,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
             >
               <div style={{ textAlign: "center" }}>
                 <div
+                  className="hero-metric-num"
                   style={{
                     fontSize: "1.8rem",
                     fontWeight: 800,
@@ -179,12 +175,13 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 >
                   100%
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "#94a3b8", fontWeight: 600 }}>
+                <div className="hero-metric-label" style={{ fontSize: "0.82rem", color: "#94a3b8", fontWeight: 600 }}>
                   Code & IP Ownership
                 </div>
               </div>
 
               <div
+                className="hero-metric-divider"
                 style={{
                   width: "1px",
                   height: "35px",
@@ -194,6 +191,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
 
               <div style={{ textAlign: "center" }}>
                 <div
+                  className="hero-metric-num"
                   style={{
                     fontSize: "1.8rem",
                     fontWeight: 800,
@@ -202,12 +200,13 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 >
                   {satisfactionCount}.4%
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "#94a3b8", fontWeight: 600 }}>
+                <div className="hero-metric-label" style={{ fontSize: "0.82rem", color: "#94a3b8", fontWeight: 600 }}>
                   Client Satisfaction
                 </div>
               </div>
 
               <div
+                className="hero-metric-divider"
                 style={{
                   width: "1px",
                   height: "35px",
@@ -217,6 +216,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
 
               <div style={{ textAlign: "center" }}>
                 <div
+                  className="hero-metric-num"
                   style={{
                     fontSize: "1.8rem",
                     fontWeight: 800,
@@ -225,7 +225,7 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
                 >
                   Sub-0.5s
                 </div>
-                <div style={{ fontSize: "0.82rem", color: "#94a3b8", fontWeight: 600 }}>
+                <div className="hero-metric-label" style={{ fontSize: "0.82rem", color: "#94a3b8", fontWeight: 600 }}>
                   Page Load Speed
                 </div>
               </div>
@@ -237,10 +237,32 @@ export default function Hero({ onOpenQuoteModal }: HeroProps) {
 
       <style jsx>{`
         @media (max-width: 640px) {
-          :global(.hero-metrics-bar) {
+          :global(.hero-cta-buttons) {
             flex-direction: column !important;
-            gap: 1.2rem !important;
-            padding: 1.2rem 1.5rem !important;
+            width: 100% !important;
+          }
+          :global(.hero-cta-buttons button),
+          :global(.hero-cta-buttons a) {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+          :global(.hero-metrics-bar) {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 0.4rem !important;
+            padding: 0.9rem 0.5rem !important;
+            width: 100% !important;
+            border-radius: 14px !important;
+          }
+          :global(.hero-metric-divider) {
+            display: none !important;
+          }
+          :global(.hero-metric-num) {
+            font-size: 1.25rem !important;
+          }
+          :global(.hero-metric-label) {
+            font-size: 0.68rem !important;
+            line-height: 1.25 !important;
           }
         }
       `}</style>
