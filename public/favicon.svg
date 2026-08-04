@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <!-- Core Glow -->
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff7300" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#ff7300" stop-opacity="0" />
+    </radialGradient>
+    <!-- Brand Gradient -->
+    <linearGradient id="brand-grad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="50%" stop-color="#ff7300" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+    <!-- Dark Inner shadow feel -->
+    <linearGradient id="dark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111111" />
+      <stop offset="100%" stop-color="#2a2a2a" />
+    </linearGradient>
+  </defs>
+
+  <!-- Ambient Glow Background -->
+  <circle cx="256" cy="256" r="240" fill="url(#core-glow)" />
+
+  <!-- Outer Orbit Track -->
+  <circle cx="256" cy="256" r="200" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.15" stroke-dasharray="10 15" />
+
+  <!-- Main Gravity Ring (Gravexya Orbit) -->
+  <path d="M 256,56 A 200,200 0 1,1 114.5,114.5" stroke="url(#brand-grad)" stroke-width="16" stroke-linecap="round" />
+  
+  <!-- Secondary Inverse Orbit (Symmetric balance) -->
+  <path d="M 256,456 A 200,200 0 0,1 397.5,397.5" stroke="url(#brand-grad)" stroke-width="8" stroke-opacity="0.5" stroke-linecap="round" />
+
+  <!-- Inner Gravity lines -->
+  <circle cx="256" cy="256" r="140" stroke="#ffffff" stroke-width="1" stroke-opacity="0.1" />
+  <circle cx="256" cy="256" r="100" stroke="#ffffff" stroke-width="1" stroke-opacity="0.15" />
+
+  <!-- Core Sphere Shadow -->
+  <circle cx="256" cy="256" r="76" fill="url(#dark-grad)" />
+
+  <!-- Core Sphere (Gravexya Core) -->
+  <circle cx="256" cy="256" r="70" fill="url(#brand-grad)" />
+  
+  <!-- Core Highlight (3D Glassy effect) -->
+  <path d="M 210,210 A 65,65 0 0,1 302,210" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-opacity="0.4" />
+</svg>

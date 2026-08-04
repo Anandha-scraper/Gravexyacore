@@ -1,0 +1,127 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://gravexyacore.com"),
+  title: "Gravexya Core | Best Software Development & Enterprise AI Solutions",
+  description: "Gravexya Core is a premier custom software development and AI engineering company in India. We build high-performance web applications, mobile apps, AI agents, enterprise cloud systems, and scalable digital solutions.",
+  keywords: [
+    "Gravexya Core",
+    "Software Development Company India",
+    "Custom Web Application Development",
+    "AI Agent Development",
+    "Machine Learning Solutions",
+    "Mobile App Engineering",
+    "Enterprise Automation",
+    "Next.js Development Agency",
+    "Cloud & DevOps Services"
+  ],
+  authors: [{ name: "Gravexya Core Engineering Team" }],
+  creator: "Gravexya Core",
+  publisher: "Gravexya Core",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  openGraph: {
+    title: "Gravexya Core | Next-Gen Software Engineering & AI Solutions",
+    description: "Transforming ambitious business ideas into high-performing web platforms, mobile apps, and enterprise AI engines.",
+    url: "https://gravexyacore.com",
+    siteName: "Gravexya Core",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Gravexya Core Banner",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Gravexya Core | Enterprise Software & AI Engineers",
+    description: "Custom Web Solutions, AI Automation, Mobile App Engineering, and Enterprise Systems.",
+    images: ["/opengraph-image.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  manifest: "/manifest.json",
+  icons: {
+    icon: "/favicon.png",
+    shortcut: "/favicon-48x48.png",
+    apple: "/apple-touch-icon.png",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const jsonLdOrg = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Gravexya Core",
+    "url": "https://gravexyacore.com",
+    "logo": "https://gravexyacore.com/logo.png",
+    "sameAs": [
+      "https://github.com/gravexyacore",
+      "https://linkedin.com/company/gravexyacore"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+91-98765-43210",
+      "contactType": "customer service",
+      "availableLanguage": ["English", "Tamil", "Hindi"]
+    },
+    "description": "Leading custom software development and AI engineering firm delivering web applications, mobile platforms, and enterprise automation."
+  };
+
+  const jsonLdWebsite = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Gravexya Core",
+    "url": "https://gravexyacore.com",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://gravexyacore.com/?s={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  };
+
+  return (
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdWebsite) }}
+        />
+      </head>
+      <body>
+        {children}
+      </body>
+    </html>
+  );
+}
