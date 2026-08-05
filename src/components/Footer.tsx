@@ -5,11 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 
+import { useQuoteModal } from "@/context/QuoteModalContext";
+
 interface FooterProps {
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal?: () => void;
 }
 
 export default function Footer({ onOpenQuoteModal }: FooterProps) {
+  const { openQuoteModal } = useQuoteModal();
+  const handleOpenModal = onOpenQuoteModal || openQuoteModal;
   return (
     <footer
       style={{

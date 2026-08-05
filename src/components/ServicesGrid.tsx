@@ -14,11 +14,15 @@ interface Service {
   techStack: string[];
 }
 
+import { useQuoteModal } from "@/context/QuoteModalContext";
+
 interface ServicesGridProps {
-  onSelectServiceForQuote: (serviceTitle: string) => void;
+  onSelectServiceForQuote?: (serviceTitle: string) => void;
 }
 
 export default function ServicesGrid({ onSelectServiceForQuote }: ServicesGridProps) {
+  const { openQuoteModal } = useQuoteModal();
+  const handleSelectService = onSelectServiceForQuote || openQuoteModal;
   const [activeCategory, setActiveCategory] = useState("all");
   const [activeServiceModal, setActiveServiceModal] = useState<Service | null>(null);
 
@@ -302,7 +306,7 @@ export default function ServicesGrid({ onSelectServiceForQuote }: ServicesGridPr
                 </button>
 
                 <button
-                  onClick={() => onSelectServiceForQuote(service.title)}
+                  onClick={() => handleSelectService(service.title)}
                   className="btn-primary"
                   style={{
                     padding: "0.45rem 0.9rem",
@@ -395,7 +399,7 @@ export default function ServicesGrid({ onSelectServiceForQuote }: ServicesGridPr
                 onClick={() => {
                   const title = activeServiceModal.title;
                   setActiveServiceModal(null);
-                  onSelectServiceForQuote(title);
+                  handleSelectService(title);
                 }}
                 className="btn-primary"
                 style={{ width: "100%" }}

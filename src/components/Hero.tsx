@@ -3,11 +3,15 @@
 import React, { useState, useEffect } from "react";
 import ScrollReveal from "@/components/ScrollReveal";
 
+import { useQuoteModal } from "@/context/QuoteModalContext";
+
 interface HeroProps {
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal?: () => void;
 }
 
 export default function Hero({ onOpenQuoteModal }: HeroProps) {
+  const { openQuoteModal } = useQuoteModal();
+  const handleOpenModal = onOpenQuoteModal || openQuoteModal;
   const [satisfactionCount, setSatisfactionCount] = useState(0);
 
   useEffect(() => {

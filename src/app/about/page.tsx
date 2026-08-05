@@ -1,17 +1,34 @@
-"use client";
-
-import React, { useState } from "react";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import QuoteModal from "@/components/QuoteModal";
 import ClientLogos from "@/components/ClientLogos";
 
-export default function AboutPage() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+export const metadata: Metadata = {
+  title: "About Gravexya Core | Enterprise Software & AI Engineers",
+  description: "Learn about Gravexya Core - premier custom software development and AI engineering firm in India. Building high-performance web applications, mobile platforms, and enterprise cloud systems.",
+  keywords: [
+    "About Gravexya Core",
+    "Gravexya Core Team",
+    "Software Agency India",
+    "AI Engineers",
+    "Enterprise Software Solutions"
+  ],
+  alternates: {
+    canonical: "https://gravexyacore.com/about",
+  },
+  openGraph: {
+    title: "About Gravexya Core | Enterprise Software & AI Engineers",
+    description: "Learn about Gravexya Core - premier custom software development and AI engineering firm in India.",
+    url: "https://gravexyacore.com/about",
+    siteName: "Gravexya Core",
+    type: "website",
+  },
+};
 
+export default function AboutPage() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#ffffff" }}>
-      <Header onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
+      <Header />
 
       <main style={{ flex: 1, paddingBottom: "5rem" }}>
         <section
@@ -82,8 +99,7 @@ export default function AboutPage() {
         <ClientLogos />
       </main>
 
-      <Footer onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
-      <QuoteModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
+      <Footer />
     </div>
   );
 }

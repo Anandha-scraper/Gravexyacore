@@ -1,19 +1,38 @@
-"use client";
-
-import React, { useState } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import QuoteModal from "@/components/QuoteModal";
 import { projectsData } from "@/data/projectsData";
 
-export default function PortfolioPage() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+export const metadata: Metadata = {
+  title: "Portfolio & Client Case Studies | Gravexya Core",
+  description: "Explore Gravexya Core's client case studies and portfolio of high-performing web platforms, enterprise systems, custom dashboards, and AI deployments.",
+  keywords: [
+    "Gravexya Core Portfolio",
+    "Client Case Studies",
+    "Web Development Projects",
+    "Sri Logeshwari Fabricators",
+    "Sathsangama",
+    "Last Try Academy",
+    "Software Portfolio"
+  ],
+  alternates: {
+    canonical: "https://gravexyacore.com/portfolio",
+  },
+  openGraph: {
+    title: "Portfolio & Client Case Studies | Gravexya Core",
+    description: "Explore Gravexya Core's client case studies and portfolio of high-performing digital applications.",
+    url: "https://gravexyacore.com/portfolio",
+    siteName: "Gravexya Core",
+    type: "website",
+  },
+};
 
+export default function PortfolioPage() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#ffffff" }}>
-      <Header onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
+      <Header />
 
       <main style={{ flex: 1, paddingBottom: "5rem" }}>
         <section
@@ -170,8 +189,7 @@ export default function PortfolioPage() {
         </section>
       </main>
 
-      <Footer onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
-      <QuoteModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
+      <Footer />
     </div>
   );
 }

@@ -1,17 +1,33 @@
-"use client";
-
-import React, { useState } from "react";
+import type { Metadata } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import QuoteModal from "@/components/QuoteModal";
 import ProcessTimeline from "@/components/ProcessTimeline";
 
-export default function HowItWorksPage() {
-  const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+export const metadata: Metadata = {
+  title: "How We Work: Process & Onboarding | Gravexya Core",
+  description: "Learn how Gravexya Core onboarding and software delivery work: transparent milestones, bi-weekly sprints, 100% IP ownership, and dedicated engineering team support.",
+  keywords: [
+    "How Gravexya Core Works",
+    "Software Development Process",
+    "Agile Onboarding",
+    "Software Delivery Principles"
+  ],
+  alternates: {
+    canonical: "https://gravexyacore.com/how-it-works",
+  },
+  openGraph: {
+    title: "How We Work: Process & Onboarding | Gravexya Core",
+    description: "Learn how Gravexya Core onboarding and software delivery work.",
+    url: "https://gravexyacore.com/how-it-works",
+    siteName: "Gravexya Core",
+    type: "website",
+  },
+};
 
+export default function HowItWorksPage() {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#ffffff" }}>
-      <Header onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
+      <Header />
 
       <main style={{ flex: 1, paddingBottom: "5rem" }}>
         <section
@@ -86,8 +102,7 @@ export default function HowItWorksPage() {
         </section>
       </main>
 
-      <Footer onOpenQuoteModal={() => setIsQuoteModalOpen(true)} />
-      <QuoteModal isOpen={isQuoteModalOpen} onClose={() => setIsQuoteModalOpen(false)} />
+      <Footer />
     </div>
   );
 }

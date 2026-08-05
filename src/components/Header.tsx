@@ -4,11 +4,15 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
+import { useQuoteModal } from "@/context/QuoteModalContext";
+
 interface HeaderProps {
-  onOpenQuoteModal: () => void;
+  onOpenQuoteModal?: () => void;
 }
 
 export default function Header({ onOpenQuoteModal }: HeaderProps) {
+  const { openQuoteModal } = useQuoteModal();
+  const handleOpenModal = onOpenQuoteModal || openQuoteModal;
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 

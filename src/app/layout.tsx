@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { QuoteModalProvider } from "@/context/QuoteModalContext";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gravexyacore.com"),
-  title: "Gravexya Core | Best Software Development & Enterprise AI Solutions",
+  title: {
+    default: "Gravexya Core | Best Software Development & Enterprise AI Solutions",
+    template: "%s | Gravexya Core",
+  },
   description: "Gravexya Core is a premier custom software development and AI engineering company in India. We build high-performance web applications, mobile apps, AI agents, enterprise cloud systems, and scalable digital solutions.",
   keywords: [
     "Gravexya Core",
+    "Gravexya",
+    "gravexyacore",
+    "Gravexya Core Software",
     "Software Development Company India",
     "Custom Web Application Development",
     "AI Agent Development",
@@ -19,6 +26,15 @@ export const metadata: Metadata = {
   authors: [{ name: "Gravexya Core Engineering Team" }],
   creator: "Gravexya Core",
   publisher: "Gravexya Core",
+  alternates: {
+    canonical: "https://gravexyacore.com",
+  },
+  verification: {
+    google: "googleb22767f5071bb265",
+  },
+  other: {
+    "google-site-verification": "googleb22767f5071bb265",
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -77,6 +93,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Gravexya Core",
+    "alternateName": ["Gravexya", "GravexyaCore", "Gravexya Core Software"],
     "url": "https://gravexyacore.com",
     "logo": "https://gravexyacore.com/logo.png",
     "sameAs": [
@@ -96,6 +113,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Gravexya Core",
+    "alternateName": "Gravexya",
     "url": "https://gravexyacore.com",
     "potentialAction": {
       "@type": "SearchAction",
@@ -123,7 +141,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
+        <QuoteModalProvider>
+          {children}
+        </QuoteModalProvider>
       </body>
     </html>
   );
