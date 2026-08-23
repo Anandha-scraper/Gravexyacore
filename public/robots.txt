@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://gravexyacore.com/sitemap.xml
+Sitemap: https://www.gravexyacore.com/sitemap.xml

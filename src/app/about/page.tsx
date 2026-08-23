@@ -14,12 +14,12 @@ export const metadata: Metadata = {
     "Enterprise Software Solutions"
   ],
   alternates: {
-    canonical: "https://gravexyacore.com/about",
+    canonical: "https://www.gravexyacore.com/about",
   },
   openGraph: {
     title: "About Gravexya Core | Enterprise Software & AI Engineers",
     description: "Learn about Gravexya Core - premier custom software development and AI engineering firm in India.",
-    url: "https://gravexyacore.com/about",
+    url: "https://www.gravexyacore.com/about",
     siteName: "Gravexya Core",
     type: "website",
   },

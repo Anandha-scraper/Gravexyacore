@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     "Software Delivery Principles"
   ],
   alternates: {
-    canonical: "https://gravexyacore.com/how-it-works",
+    canonical: "https://www.gravexyacore.com/how-it-works",
   },
   openGraph: {
     title: "How We Work: Process & Onboarding | Gravexya Core",
     description: "Learn how Gravexya Core onboarding and software delivery work.",
-    url: "https://gravexyacore.com/how-it-works",
+    url: "https://www.gravexyacore.com/how-it-works",
     siteName: "Gravexya Core",
     type: "website",
   },

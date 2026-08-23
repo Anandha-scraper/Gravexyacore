@@ -4,7 +4,7 @@ import { projectsData } from "@/data/projectsData";
 import { blogsData } from "@/data/blogsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://gravexyacore.com";
+  const baseUrl = "https://www.gravexyacore.com";
 
   // Static core routes
   const routes: MetadataRoute.Sitemap = [

@@ -3,7 +3,7 @@ import "./globals.css";
 import { QuoteModalProvider } from "@/context/QuoteModalContext";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gravexyacore.com"),
+  metadataBase: new URL("https://www.gravexyacore.com"),
   title: {
     default: "Gravexya Core | Best Software Development & Enterprise AI Solutions",
     template: "%s | Gravexya Core",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   creator: "Gravexya Core",
   publisher: "Gravexya Core",
   alternates: {
-    canonical: "https://gravexyacore.com",
+    canonical: "https://www.gravexyacore.com/",
   },
   verification: {
     google: "googleb22767f5071bb265",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Gravexya Core | Next-Gen Software Engineering & AI Solutions",
     description: "Transforming ambitious business ideas into high-performing web platforms, mobile apps, and enterprise AI engines.",
-    url: "https://gravexyacore.com",
+    url: "https://www.gravexyacore.com",
     siteName: "Gravexya Core",
     images: [
       {
@@ -94,8 +94,8 @@ export default function RootLayout({
     "@type": "Organization",
     "name": "Gravexya Core",
     "alternateName": ["Gravexya", "GravexyaCore", "Gravexya Core Software"],
-    "url": "https://gravexyacore.com",
-    "logo": "https://gravexyacore.com/logo.png",
+    "url": "https://www.gravexyacore.com",
+    "logo": "https://www.gravexyacore.com/logo.png",
     "sameAs": [
       "https://github.com/gravexyacore",
       "https://linkedin.com/company/gravexyacore"
@@ -114,10 +114,10 @@ export default function RootLayout({
     "@type": "WebSite",
     "name": "Gravexya Core",
     "alternateName": "Gravexya",
-    "url": "https://gravexyacore.com",
+    "url": "https://www.gravexyacore.com",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://gravexyacore.com/?s={search_term_string}",
+      "target": "https://www.gravexyacore.com/?s={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

@@ -18,12 +18,12 @@ export const metadata: Metadata = {
     "Software Portfolio"
   ],
   alternates: {
-    canonical: "https://gravexyacore.com/portfolio",
+    canonical: "https://www.gravexyacore.com/portfolio",
   },
   openGraph: {
     title: "Portfolio & Client Case Studies | Gravexya Core",
     description: "Explore Gravexya Core's client case studies and portfolio of high-performing digital applications.",
-    url: "https://gravexyacore.com/portfolio",
+    url: "https://www.gravexyacore.com/portfolio",
     siteName: "Gravexya Core",
     type: "website",
   },

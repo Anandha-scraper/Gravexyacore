@@ -20,12 +20,12 @@ export const metadata: Metadata = {
     "Custom Web Application Development"
   ],
   alternates: {
-    canonical: "https://gravexyacore.com",
+    canonical: "https://www.gravexyacore.com/",
   },
   openGraph: {
     title: "Gravexya Core | Best Software Development & Enterprise AI Solutions",
     description: "Engineering custom web applications, mobile platforms, enterprise cloud systems, and AI automation engines.",
-    url: "https://gravexyacore.com",
+    url: "https://www.gravexyacore.com",
     siteName: "Gravexya Core",
     type: "website",
   },

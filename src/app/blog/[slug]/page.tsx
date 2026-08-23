@@ -34,12 +34,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "Software Architecture"
     ],
     alternates: {
-      canonical: `https://gravexyacore.com/blog/${article.slug}`,
+      canonical: `https://www.gravexyacore.com/blog/${article.slug}`,
     },
     openGraph: {
       title: `${article.title} | Gravexya Core`,
       description: article.summary,
-      url: `https://gravexyacore.com/blog/${article.slug}`,
+      url: `https://www.gravexyacore.com/blog/${article.slug}`,
       siteName: "Gravexya Core",
       images: [
         {

@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = "https://gravexyacore.com";
+  const baseUrl = "https://www.gravexyacore.com";
 
   return {
     rules: {

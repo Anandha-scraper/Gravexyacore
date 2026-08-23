@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     "Enterprise ERP Blog"
   ],
   alternates: {
-    canonical: "https://gravexyacore.com/blog",
+    canonical: "https://www.gravexyacore.com/blog",
   },
   openGraph: {
     title: "Tech Insights & Engineering Blog | Gravexya Core",
     description: "Deep-dives into software architecture, AI agent implementation, and enterprise digital transformation.",
-    url: "https://gravexyacore.com/blog",
+    url: "https://www.gravexyacore.com/blog",
     siteName: "Gravexya Core",
     type: "website",
   },

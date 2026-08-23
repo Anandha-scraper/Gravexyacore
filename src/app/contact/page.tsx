@@ -12,12 +12,12 @@ export const metadata: Metadata = {
     "Software Development Quote India"
   ],
   alternates: {
-    canonical: "https://gravexyacore.com/contact",
+    canonical: "https://www.gravexyacore.com/contact",
   },
   openGraph: {
     title: "Contact Gravexya Core | Get Custom Software Proposal",
     description: "Contact Gravexya Core software engineering team to calculate your custom software or AI proposal.",
-    url: "https://gravexyacore.com/contact",
+    url: "https://www.gravexyacore.com/contact",
     siteName: "Gravexya Core",
     type: "website",
   },
