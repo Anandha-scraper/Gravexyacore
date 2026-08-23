@@ -5,7 +5,7 @@ import { QuoteModalProvider } from "@/context/QuoteModalContext";
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.gravexyacore.com"),
   title: {
-    default: "Gravexya Core | Best Software Development & Enterprise AI Solutions",
+    default: "Gravexya Core | Custom Software Development & Enterprise AI Solutions",
     template: "%s | Gravexya Core",
   },
   description: "Gravexya Core is a premier custom software development and AI engineering company in India. We build high-performance web applications, mobile apps, AI agents, enterprise cloud systems, and scalable digital solutions.",
