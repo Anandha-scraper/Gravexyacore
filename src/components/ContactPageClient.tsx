@@ -101,7 +101,7 @@ export default function ContactPageClient() {
                       <div>
                         <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#64748b" }}>PHONE & WHATSAPP</div>
                         <a href="tel:+919876543210" style={{ fontSize: "1.1rem", fontWeight: 800, color: "#0f172a", textDecoration: "none" }}>
-                          +91 98765 43210
+                          +91 8610292583
                         </a>
                       </div>
                     </div>
