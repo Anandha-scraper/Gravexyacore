@@ -113,7 +113,7 @@ export default function ContactPageClient() {
                       <div>
                         <div style={{ fontSize: "0.85rem", fontWeight: 700, color: "#64748b" }}>HEADQUARTERS</div>
                         <div style={{ fontSize: "1.05rem", fontWeight: 700, color: "#0f172a" }}>
-                          Coimbatore & Chennai, Tamil Nadu, India
+                            Chennai, Tamil Nadu, India
                         </div>
                       </div>
                     </div>
