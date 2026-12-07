@@ -1,93 +1,104 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogsData } from "@/data/blogsData";
-import BlogArticleDetailClient from "@/components/BlogArticleDetailClient";
-
-interface Props {
-  params: Promise<{ slug: string }>;
+import ArticleCard from "@/components/sections/ArticleCard";
+import { Intro, Eyebrow, FAQ, ConnectCTA } from "@/components/ui/Elements";
+import { pageMetadata } from "@/lib/metadata";
+import s from "@/styles/Site.module.css";
+type Props = { params: Promise<{ slug: string }> };
+export function generateStaticParams() {
+  return blogsData.map(({ slug }) => ({ slug }));
 }
-
-export async function generateStaticParams() {
-  return blogsData.map((blog) => ({
-    slug: blog.slug,
-  }));
+export async function generateMetadata({ params }: Props) {
+  const { slug } = await params;
+  const article = blogsData.find((v) => v.slug === slug);
+  return article
+    ? pageMetadata(article.title, article.summary, `/blog/${slug}`)
+    : { title: "Article not found" };
 }
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const resolvedParams = await params;
-  const article = blogsData.find((b) => b.slug === resolvedParams.slug);
-
-  if (!article) {
-    return {
-      title: "Article Not Found | Gravexya Core",
-    };
-  }
-
-  return {
-    title: `${article.title} | Gravexya Core Blog`,
-    description: article.summary,
-    authors: [{ name: article.author }],
-    keywords: [
-      article.category,
-      article.title,
-      "Gravexya Core Engineering",
-      "Software Architecture"
-    ],
-    alternates: {
-      canonical: `https://www.gravexyacore.com/blog/${article.slug}`,
-    },
-    openGraph: {
-      title: `${article.title} | Gravexya Core`,
-      description: article.summary,
-      url: `https://www.gravexyacore.com/blog/${article.slug}`,
-      siteName: "Gravexya Core",
-      images: [
-        {
-          url: article.heroImage,
-          alt: article.title,
-        },
-      ],
-      type: "article",
-      publishedTime: article.date,
-      authors: [article.author],
-    },
-  };
-}
-
-export default async function BlogArticleDetailPage({ params }: Props) {
-  const resolvedParams = await params;
-  const article = blogsData.find((b) => b.slug === resolvedParams.slug);
-
-  if (!article) {
-    return notFound();
-  }
-
-  const relatedArticles = blogsData
-    .filter((b) => article.relatedSlugs.includes(b.slug) || (b.category === article.category && b.slug !== article.slug))
+export default async function Article({ params }: Props) {
+  const { slug } = await params;
+  const article = blogsData.find((v) => v.slug === slug);
+  if (!article) notFound();
+  const related = blogsData
+    .filter((v) => article.relatedSlugs.includes(v.slug))
     .slice(0, 3);
-
-  const jsonLdFaq = article.faqs.length > 0 ? {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": article.faqs.map((f) => ({
-      "@type": "Question",
-      "name": f.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": f.answer
-      }
-    }))
-  } : null;
-
   return (
     <>
-      {jsonLdFaq && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
-        />
-      )}
-      <BlogArticleDetailClient article={article} relatedArticles={relatedArticles} />
+      <Intro
+        label={`Journal / ${article.category}`}
+        title={article.title}
+        description={article.summary}
+      />
+      <div className={s.container}>
+        <div className={s.articleLayout}>
+          <aside className={s.processIndex}>
+            <Eyebrow>On this page</Eyebrow>
+            {article.sections.map((v) => (
+              <a key={v.id} href={`#${v.id}`}>
+                {v.title}
+              </a>
+            ))}
+            <Link href="/blog">← Back to journal</Link>
+          </aside>
+          <article className={s.articleBody}>
+            <div className={s.articleMeta}>
+              <span>{article.author}</span>
+              <span>{article.date}</span>
+              <span>{article.readTime}</span>
+            </div>
+            <section>
+              <p>{article.intro}</p>
+            </section>
+            {article.sections.map((v) => (
+              <section key={v.id} id={v.id}>
+                <h2>{v.title}</h2>
+                <p>{v.content}</p>
+                {v.diagram && (
+                  <div className={s.stagePanel}>
+                    <h3>{v.diagram.title}</h3>
+                    <ol>
+                      {v.diagram.steps.map((step) => (
+                        <li key={step.step}>
+                          <strong>{step.step}</strong> — {step.text}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                )}
+              </section>
+            ))}
+            <section>
+              <h2>What to take away</h2>
+              <p>{article.conclusion}</p>
+              <ul className={s.list}>
+                {article.keyTakeaways.map((v) => (
+                  <li key={v}>{v}</li>
+                ))}
+              </ul>
+            </section>
+            {article.faqs.length > 0 && (
+              <section>
+                <h2>Common questions</h2>
+                <FAQ items={article.faqs} />
+              </section>
+            )}
+          </article>
+        </div>
+        {related.length > 0 && (
+          <section className={s.section}>
+            <div className={s.sectionHead}>
+              <h2>Keep exploring.</h2>
+            </div>
+            <div className={s.articleGrid}>
+              {related.map((v, i) => (
+                <ArticleCard article={v} index={i} key={v.slug} />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+      <ConnectCTA />
     </>
   );
 }

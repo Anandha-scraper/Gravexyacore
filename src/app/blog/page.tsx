@@ -1,29 +1,51 @@
-import type { Metadata } from "next";
 import { blogsData } from "@/data/blogsData";
-import BlogPageClient from "@/components/BlogPageClient";
-
-export const metadata: Metadata = {
-  title: "Tech Insights & Engineering Blog | Gravexya Core",
-  description: "Deep-dives into enterprise software architecture, AI agent implementation, ERP integration, Next.js optimization, and digital transformation guides by Gravexya Core.",
-  keywords: [
-    "Gravexya Core Blog",
-    "Software Architecture Guides",
-    "AI Agent Integration",
-    "Next.js Development Best Practices",
-    "Enterprise ERP Blog"
-  ],
-  alternates: {
-    canonical: "https://www.gravexyacore.com/blog",
-  },
-  openGraph: {
-    title: "Tech Insights & Engineering Blog | Gravexya Core",
-    description: "Deep-dives into software architecture, AI agent implementation, and enterprise digital transformation.",
-    url: "https://www.gravexyacore.com/blog",
-    siteName: "Gravexya Core",
-    type: "website",
-  },
-};
-
-export default function BlogPage() {
-  return <BlogPageClient blogs={blogsData} />;
+import JournalGrid from "@/components/sections/JournalGrid";
+import { ArticleArt } from "@/components/sections/ArticleCard";
+import { Intro, Eyebrow, Action, ConnectCTA } from "@/components/ui/Elements";
+import { pageMetadata } from "@/lib/metadata";
+import s from "@/styles/Site.module.css";
+export const metadata = pageMetadata(
+  "Journal",
+  "Ideas on software, product design, automation, and the decisions behind a useful digital product.",
+  "/blog",
+);
+export default function Blog() {
+  const featured = blogsData[0];
+  return (
+    <>
+      <Intro
+        label="The journal"
+        title="A little perspective."
+        accent="A useful next step."
+        description="Notes on software, product decisions, and the systems that make everyday work easier."
+      />
+      <div className={s.container}>
+        <section className={s.featuredArticle}>
+          <ArticleArt index={0} />
+          <div>
+            <Eyebrow>Featured perspective</Eyebrow>
+            <h2>{featured.title}</h2>
+            <p>{featured.summary}</p>
+            <Action href={`/blog/${featured.slug}`} secondary>
+              Read the article
+            </Action>
+          </div>
+        </section>
+        <section aria-label="Journal articles">
+          <JournalGrid
+            articles={blogsData.map(
+              ({ slug, title, category, readTime, summary }) => ({
+                slug,
+                title,
+                category,
+                readTime,
+                summary,
+              }),
+            )}
+          />
+        </section>
+      </div>
+      <ConnectCTA />
+    </>
+  );
 }

@@ -39,3 +39,20 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local browser checks and reports
+/.playwright-cli/
+/output/
+/playwright-report/
+/test-results/
+/lighthouse-report*
+
+# generated agent guidance (README is the project guide)
+/AGENTS.md
+/CLAUDE.md
+
+# local editor and OS files
+.idea/
+.vscode/
+*~
+Thumbs.db

@@ -1,5 +1,5 @@
 {
-  "name": "Gravexya Core - Enterprise Software & AI Solutions",
+  "name": "GravexyaCore — Software, design & automation",
   "short_name": "Gravexya Core",
   "icons": [
     {
@@ -13,8 +13,8 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#080c14",
-  "background_color": "#080c14",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait"
 }
